@@ -240,6 +240,20 @@
   background: var(--bg-color-dark-15);
 }
 
+/* no gap above the first key item: margin-trim where supported (Safari),
+   else zero the first child's margin */
+@supports (margin-trim: block-start) {
+  .colorKey ul {
+    margin-trim: block-start;
+  }
+}
+
+@supports not (margin-trim: block-start) {
+  .colorKey ul li:first-child {
+    margin-top: 0;
+  }
+}
+
 /* .colorKey ul li::after {
   content: "";
   position: absolute;
