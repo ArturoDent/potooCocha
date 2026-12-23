@@ -7,7 +7,12 @@ import {navigateToFamily} from "./familyMap.js";
 
 import {searchRegexTree} from "./search/search_functions.js";
 import {specialSearch, getSearchSpecialsQuery} from "./search/search_entry.js";
-import {loadSearchResults, resetTaxPageHeight} from "./search/search_handleResults.js";
+import {loadSearchResults, resetTaxPageHeight, initSearchResultsKeyboard} from "./search/search_handleResults.js";
+import {nativeFocusgroup, initRovingFocus, resetRovingFocus} from "./focusgroup.js";
+
+// a tree family's keyboard rows: its heading, then its species (only visible ones are reachable)
+const TREE_FAMILY = "#tree > li";
+const TREE_ROWS = ".fTitle, ul.birds > li";
 
 
 export let lastQuery = "";
@@ -67,20 +72,29 @@ export function initTaxonomy() {
   searchResults?.addEventListener("click", gotoMatch, false);
   searchResults?.addEventListener("dblclick", gotoSACCLink, false);
   // searchResults.addEventListener("auxclick", gotoSACCLink, false);
+  // Enter shows the species' map (or scrolls the tree to a family), like a click;
+  // Ctrl/Cmd+Enter opens its SACC location, like Ctrl/Cmd+click (handled in gotoMatch)
   searchResults?.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      gotoSACCLink(e);
+      gotoMatch(e);
     }
   }, false);
+  // Tab between families, arrows within one (JS fallback where focusgroup is unsupported)
+  initSearchResultsKeyboard();
 
   taxPage?.addEventListener("click", toggleFamilyOpen);
   taxPage?.addEventListener("dblclick", gotoSACCLink, false);
   // taxPage.addEventListener("auxclick", gotoSACCLink, false);
-  taxPage?.addEventListener("keyup", (e) => {
+  // Enter opens/closes a family or shows a species' map, like a click;
+  // Ctrl/Cmd+Enter opens its SACC location, like Ctrl/Cmd+click (handled in toggleFamilyOpen).
+  // keydown, not keyup, so Ctrl/Cmd is still held when it fires
+  taxPage?.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      gotoSACCLink(e);
+      toggleFamilyOpen(e);
     }
   }, false);
+  // Tab between families, arrows within an open one (JS fallback where focusgroup is unsupported)
+  initRovingFocus(taxPage, TREE_FAMILY, TREE_ROWS);
 
   // preloading the file occurrences.txt
   getTEXT("../occurrences/occurrences.txt", data => birds = data.split("\n"));
@@ -236,13 +250,17 @@ function buildTaxTree(thisCountryFamilies, country) {
   };
 
   var results = `<ul id="tree">\n\n`;
+  const speciesTabindex = nativeFocusgroup ? 0 : -1;
 
   thisCountryFamilies.forEach(function (family) {    // forEach is okay, there will be no `break`s
 
     //   <li class="family"><span class="fTitle"><span class="fco">FLAMINGOS</span><span class="fsc">PHOENICOPTERIDAE</span></span>
     //      <ul class="birds"></ul>
 
-    results += `<li class="family" data-family="${family.Family}"><span class="fTitle" tabindex="0"><span class="fco">${family.FamilyCommon}</span>`;
+    // keyboard: each family is one Tab stop and the arrows move from its heading through its
+    // species (focusgroup.js); native focusgroup needs every row at tabindex 0, the fallback
+    // starts with only the heading at 0
+    results += `<li class="family" data-family="${family.Family}"${nativeFocusgroup ? ' focusgroup="listbox"' : ""}><span class="fTitle" tabindex="0"><span class="fco">${family.FamilyCommon}</span>`;
     results += `<span class="fsc">${family.Family}</span></span>\n`;
     results += `  <ul class="birds">\n\n`;
 
@@ -255,9 +273,9 @@ function buildTaxTree(thisCountryFamilies, country) {
 
         occ = bird[country];
         if (occ && occ !== "X")
-          results += `  <li data-i="${bird.index}" tabindex="0"><span class="${json2html[bird[country]]}">${bird.name}</span>`;
+          results += `  <li data-i="${bird.index}" tabindex="${speciesTabindex}"><span class="${json2html[bird[country]]}">${bird.name}</span>`;
         else
-          results += `  <li data-i="${bird.index}" tabindex="0"><span>${bird.name}</span>`;
+          results += `  <li data-i="${bird.index}" tabindex="${speciesTabindex}"><span>${bird.name}</span>`;
 
         results += `<span>${genus.Genus} ${bird.species}</span></li>\n`;
       });
@@ -321,7 +339,16 @@ function gotoSACCLink(e) {
   const familySciName = e.target.closest("li[data-family]").dataset.family;
   const birdFullName = e.target.closest("li[data-i]")?.innerText || "";
 
-  navigateToFamily(familySciName, birdFullName);
+  // From the keyboard (Ctrl/Cmd+Enter), open the tab after the key event: Chrome and Edge open
+  // a link followed while Ctrl is held in a background tab, which looks like nothing happened.
+  // Outside the event the new tab opens in front (the user activation is still valid).
+  // Ctrl/Cmd+click keeps the browsers' usual background tab.
+  if (e instanceof KeyboardEvent) {
+    setTimeout(() => navigateToFamily(familySciName, birdFullName), 0);
+  }
+  else {
+    navigateToFamily(familySciName, birdFullName);
+  }
 
   e.preventDefault();
   e.stopImmediatePropagation();
@@ -543,6 +570,8 @@ function toggleFamilyOpen(event) {
   else if (familyUList) {    // was open
     familyUList.classList.remove("open");
     familyHeader.className = "family";
+    // its species are hidden now: make the heading its Tab stop again
+    resetRovingFocus(familyHeader, TREE_ROWS);
 
     var reset = familyHeader.querySelectorAll(".active");
 
@@ -606,6 +635,8 @@ function closeAllFamilies() {
 
       node.classList.add("family");
       node.classList.remove("familyOpen");
+      // its species are hidden now: make the heading its Tab stop again
+      resetRovingFocus(node, TREE_ROWS);
     }
   }
 

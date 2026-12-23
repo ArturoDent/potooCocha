@@ -95,7 +95,8 @@ export function searchExtinctOrEndemicSAM ( families, special ) {
 
 // // var addFamily = buildFamily({ FamilyScientific: family.Family, FamilyCommon: family.FamilyCommon });
 function buildFamily ( f ) {
-  var elem = `<li data-family="${ f.FamilyScientific }" class="family"  tabindex="0">`;
+  // tabindex and roles are set by groupSearchResults() in search_handleResults.js
+  var elem = `<li data-family="${ f.FamilyScientific }" class="family">`;
   elem += `<span class="fco">${ f.FamilyCommon }</span>`;
   elem += `<span class="fsc">${ f.FamilyScientific }</span>`;
   return elem;
@@ -107,7 +108,7 @@ function buildFamily ( f ) {
 
 // // var addBird = buildBird({ family: family.Family, index: bird.index, special: special, name: bird.name, genus: genus, spp: bird.species });
 function buildBird ( b ) {
-  var elem = `<li data-i="${ b.index }" data-family="${ b.family }" class="bird"  tabindex="0">`;
+  var elem = `<li data-i="${ b.index }" data-family="${ b.family }" class="bird">`;
   if ( b.special ) elem += `<span class="${ b.special }">`;
   else elem += `<span>`;
   elem += `${ b.name }</span>`;

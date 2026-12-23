@@ -7,7 +7,7 @@ import { currentCountry } from "../main.js";
 // } from "../taxonomy.js";
 
 import { searchResults, taxPage, lastQuery } from "../taxonomy.js";
-
+import { nativeFocusgroup, initRovingFocus } from "../focusgroup.js";
 
 
 
@@ -73,11 +73,55 @@ export function loadSearchResults ( results ) {
   document.getElementById( "countrySearch" )?.classList.remove( "closed" );
 
   searchResults.innerHTML = results.list;
+  groupSearchResults();
   // initSearchResultsStickyHeaders();
 
 
   resetSearchResultsHeight();
   // if ( !resultsPanelOpen ) toggleSearchResultsPanel();
+}
+
+// The search builders emit a flat list: each family heading followed by its bird rows.
+// Wrap each family and its birds in a list of their own, so each family is one tab stop
+// and the arrow keys move between the heading and its species:
+//   <li class="familyGroup">
+//     <ul class="familyResults" role="listbox" aria-label="TINAMOUS" focusgroup="listbox">
+//       <li class="family" role="option" tabindex="0">...</li>
+//       <li class="bird" role="option" tabindex="0 (native) / -1 (fallback)">...</li>
+function groupSearchResults () {
+
+  let group = null;
+
+  for ( const row of Array.from( searchResults.children ) ) {
+
+    if ( row.classList.contains( "family" ) || !group ) {
+      const wrapper = document.createElement( "li" );
+      wrapper.className = "familyGroup";
+
+      group = document.createElement( "ul" );
+      group.className = "familyResults";
+      group.setAttribute( "role", "listbox" );
+      const familyName = row.querySelector( ".fco" )?.textContent;
+      if ( familyName ) group.setAttribute( "aria-label", familyName );
+      if ( nativeFocusgroup ) group.setAttribute( "focusgroup", "listbox" );
+
+      wrapper.append( group );
+      row.before( wrapper );
+    }
+
+    row.setAttribute( "role", "option" );
+    // native focusgroup only moves between items with tabindex="0" (it skips -1 ones) and
+    // makes the group one tab stop itself; the fallback's roving tabindex starts with the
+    // family heading as the group's only tab stop
+    row.tabIndex = ( nativeFocusgroup || !group.children.length ) ? 0 : -1;
+    group.append( row );
+  }
+}
+
+// Fallback for browsers without focusgroup (see focusgroup.js): each family group is one
+// Tab stop, Up/Down/Home/End move between its rows
+export function initSearchResultsKeyboard () {
+  initRovingFocus( searchResults, ".familyResults", ":scope > li" );
 }
 
 // function initSearchResultsStickyHeaders () {

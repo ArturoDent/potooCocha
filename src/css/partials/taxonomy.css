@@ -362,7 +362,9 @@
   cursor: pointer;
 }
 
-#searchResults li {
+/* rows only: each family and its birds sit in an li.familyGroup > ul.familyResults
+   wrapper (groupSearchResults() in search_handleResults.js) */
+#searchResults .familyResults > li {
   border: 0.5px solid transparent;
 }
 
@@ -379,7 +381,7 @@
 
 /* space between family groups in the search results, but none above the first one:
    margin-trim where supported (Safari), else zero the first child's margin */
-#searchResults li.family {
+#searchResults .familyGroup {
   margin-top: 0.6rem;
 }
 
@@ -390,7 +392,7 @@
 }
 
 @supports not (margin-trim: block-start) {
-  #searchResults li.family:first-child {
+  #searchResults .familyGroup:first-child {
     margin-top: 0;
   }
 }
@@ -422,7 +424,8 @@
   left: calc(52.8% + 0.7rem);
 }
 
-#searchResults li:hover {
+/* rows only, or hovering a bird would also highlight its whole family group */
+#searchResults .familyResults > li:hover {
   color: var(--panel-flyout-font-color);
   background-color: var(--bird-rollover-color);
 }

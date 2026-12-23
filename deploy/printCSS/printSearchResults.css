@@ -13,6 +13,12 @@ h3 {
   font-size: 1rem;
 }
 
+/* each family and its birds sit in a nested ul (groupSearchResults() in search_handleResults.js) */
+#searchResults ul {
+  margin: 0;
+  padding: 0;
+}
+
 #searchResults span:not(.fsc):last-child {
   position: absolute;
   left: calc(56% + 2ch);
