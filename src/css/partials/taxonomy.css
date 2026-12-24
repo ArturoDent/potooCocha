@@ -597,7 +597,7 @@
   display: block;
   position: sticky;
   top: -1px; /* Slightly offset so the observer can trigger */
-  width: calc(100% - 0.55rem);
+  width: 100%;
 
   border-top: 0.077rem solid transparent;
   border-bottom: 0.077rem solid transparent;
@@ -628,7 +628,7 @@ li.familyOpen .fTitle.sticky {
 }
 
 #tree .familyOpen ul {
-  width: calc(100% - 0.55rem);
+  width: 100%;
   padding: 0;
   font-size: 0.9rem;
   line-height: 1rem;

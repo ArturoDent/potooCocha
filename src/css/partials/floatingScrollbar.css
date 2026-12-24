@@ -1,0 +1,46 @@
+/* The search results and the taxonomy tree scroll natively, but their scrollbar is hidden and
+   replaced by a thumb that floats over the rows (floatingScrollbar.js), so that the rows'
+   highlight colors reach the panel's edge: a native scrollbar reserves its own strip, where
+   rows are never drawn. */
+
+/* position: relative is also what the scientific names are positioned from */
+#taxPage,
+#searchResults {
+  flex: 1;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* keeps the tree headings (z-index: 100) under the floating thumb */
+  isolation: isolate;
+}
+
+/* added by floatingScrollbar.js, so without it the browser's own scrollbar still shows */
+.hasFloatingScrollbar {
+  scrollbar-width: none;
+}
+
+/* Safari before 18.2 */
+.hasFloatingScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* its height and vertical position are set by floatingScrollbar.js */
+.floatingThumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  /* over #taxPage, which taxonomy.js gives a z-index of 5 */
+  z-index: 10;
+  width: 1rem;
+  /* a clear border makes the thumb easier to grab than it looks */
+  border: 4px solid transparent;
+  border-radius: 0.38rem;
+  background-color: rgba(200, 200, 200, 0.65);
+  background-clip: padding-box;
+  touch-action: none;
+}
+
+.floatingThumb:hover,
+.floatingThumb.dragging {
+  background-color: rgba(220, 220, 220, 0.9);
+}

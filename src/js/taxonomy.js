@@ -9,6 +9,7 @@ import {searchRegexTree} from "./search/search_functions.js";
 import {specialSearch, getSearchSpecialsQuery} from "./search/search_entry.js";
 import {loadSearchResults, resetTaxPageHeight, initSearchResultsKeyboard, toggleResultsFamily} from "./search/search_handleResults.js";
 import {nativeFocusgroup, initRovingFocus, resetRovingFocus} from "./focusgroup.js";
+import {initFloatingScrollbar} from "./floatingScrollbar.js";
 
 // a tree family's keyboard rows: its heading, then its species (only visible ones are reachable)
 const TREE_FAMILY = "#tree > li";
@@ -95,6 +96,10 @@ export function initTaxonomy() {
   }, false);
   // Tab between families, arrows within an open one (JS fallback where focusgroup is unsupported)
   initRovingFocus(taxPage, TREE_FAMILY, TREE_ROWS);
+
+  // scrollbars that float over the rows; the numbers keep them clear of the round buttons
+  initFloatingScrollbar(searchResults, 55);
+  initFloatingScrollbar(taxPage, 40);
 
   // preloading the file occurrences.txt
   getTEXT("../occurrences/occurrences.txt", data => birds = data.split("\n"));
