@@ -160,6 +160,12 @@
   #printerButton::before {
     display: none;
   }
+  /* no room beside the panel: in the gap above its header, at the right */
+  #toggleAllResultsButton {
+    top: -2.7rem;
+    left: auto;
+    right: 0.6rem;
+  }
 
   /* the sample table has a 37rem minimum width, wider than its white box from here
      down; scroll it sideways inside the box, as the phone tier does */

@@ -33,7 +33,7 @@
   --bg-color-dark-10: color-mix(in srgb, var(--bg-color) 90%, black);
   --bg-color-dark-15: color-mix(in srgb, var(--bg-color) 85%, black);
   --bg-color-dark-20: color-mix(in srgb, var(--bg-color) 80%, black);
-  --results-family-names: color-mix(in srgb, var(--bg-color) 70%, black);
+  --results-family-names: color-mix(in srgb, var(--bg-color) 80.8%, black);
   --green-highlight-color-light-10: color-mix(in srgb, var(--green-highlight-color) 90%, white);
   --title-banner-color-light-5: color-mix(in srgb, var(--title-banner-color) 95%, white);
 }

@@ -7,7 +7,7 @@ import { currentCountry } from "../main.js";
 // } from "../taxonomy.js";
 
 import { searchResults, taxPage, lastQuery } from "../taxonomy.js";
-import { nativeFocusgroup, initRovingFocus } from "../focusgroup.js";
+import { nativeFocusgroup, initRovingFocus, resetRovingFocus } from "../focusgroup.js";
 
 
 
@@ -32,6 +32,7 @@ export function resetSearchResultsHeight () {
 
   fitSearchResultsHeight();
   searchResults.scrollTop = 0;
+  updateToggleAllButton();
 }
 
 // open or close a family's species in the results; the list's height is fixed, so refit it,
@@ -43,6 +44,38 @@ export function toggleResultsFamily ( familyRow ) {
   familyRow.closest( ".familyResults" )?.classList.toggle( "collapsed" );
   fitSearchResultsHeight();
   searchResults.scrollTop = scrollTop;
+  updateToggleAllButton();
+}
+
+// "Close all" while any family is open, "Open all" once they are all closed
+function anyResultsFamilyOpen () {
+  return !!searchResults.querySelector( ".familyResults:not(.collapsed)" );
+}
+
+export function toggleAllResultsFamilies () {
+
+  const close = anyResultsFamilyOpen();
+
+  searchResults.querySelectorAll( ".familyResults" ).forEach( group => {
+    group.classList.toggle( "collapsed", close );
+    // its species are hidden now: make the heading its Tab stop again
+    if ( close ) resetRovingFocus( group, ":scope > li" );
+  } );
+
+  resetSearchResultsHeight();
+}
+
+// keep the button's label right, and hide it when there are no families to open or close
+function updateToggleAllButton () {
+
+  const button = document.getElementById( "toggleAllResultsButton" );
+  if ( !button ) return;
+
+  const label = anyResultsFamilyOpen() ? "Close all" : "Open all";
+
+  button.hidden = !searchResults.querySelector( ".familyResults" );
+  button.textContent = label;
+  button.setAttribute( "aria-label", label + " families in the search results" );
 }
 
 export function resetTaxPageHeight () {

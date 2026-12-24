@@ -7,7 +7,7 @@ import {navigateToFamily} from "./familyMap.js";
 
 import {searchRegexTree} from "./search/search_functions.js";
 import {specialSearch, getSearchSpecialsQuery} from "./search/search_entry.js";
-import {loadSearchResults, resetTaxPageHeight, initSearchResultsKeyboard, toggleResultsFamily} from "./search/search_handleResults.js";
+import {loadSearchResults, resetTaxPageHeight, initSearchResultsKeyboard, toggleResultsFamily, toggleAllResultsFamilies} from "./search/search_handleResults.js";
 import {nativeFocusgroup, initRovingFocus, resetRovingFocus} from "./focusgroup.js";
 import {initFloatingScrollbar} from "./floatingScrollbar.js";
 
@@ -59,6 +59,8 @@ export function initTaxonomy() {
 
   printerButton = document.getElementById("printerButton");
   printerButton?.addEventListener("click", printSearchResults);
+
+  document.getElementById("toggleAllResultsButton")?.addEventListener("click", toggleAllResultsFamilies);
 
   const closeOpenFamiliesButton = document.getElementById("closeOpenFamiliesButton");
   closeOpenFamiliesButton?.addEventListener("click", closeAllFamilies);

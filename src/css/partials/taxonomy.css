@@ -289,6 +289,34 @@
   border-color: var(--panel-flyout-font-color);
 }
 
+/* "Close all" / "Open all": closes or opens every family in the search results. Just outside
+   the panel's right edge, centered on the strip of panel above the first family, which is
+   about 2.1rem tall; the <= 900px tier moves it above the panel */
+#toggleAllResultsButton {
+  position: absolute;
+  top: 1.05rem;
+  left: calc(100% - 1rem + 20px);
+  transform: translateY(-50%);
+  /* fixed, so it stays the same size for both labels */
+  box-sizing: border-box;
+  width: 5.8rem;
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.05rem;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  color: var(--panel-flyout-font-color);
+  background-color: var(--bird-rollover-color-dark-10);
+  border: 0.13rem solid var(--turquoise-highlight-color);
+  border-radius: 999px;
+  box-shadow: 0 0 0.09rem hsl(0, 0%, 0%);
+}
+
+#toggleAllResultsButton[hidden] {
+  display: none;
+}
+
 #closeOpenFamiliesButton {
   position: absolute;
   left: calc(100% - 1.31rem);
@@ -308,8 +336,8 @@
   cursor: pointer;
 }
 
-#closeOpenFamiliesButton:hover, #printerButton:hover,
-#closeOpenFamiliesButton:focus, #printerButton:focus {
+#closeOpenFamiliesButton:hover, #printerButton:hover, #toggleAllResultsButton:hover,
+#closeOpenFamiliesButton:focus, #printerButton:focus, #toggleAllResultsButton:focus {
   outline: none;
   border-color: var(--panel-flyout-font-color);
 }

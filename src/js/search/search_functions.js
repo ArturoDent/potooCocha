@@ -122,7 +122,7 @@ function searchAllQuery ( families, query, country ) {
 
   var regex = RegExp( query, "i" );
 
-  var numFamilies = [];
+  var matchedFamilies = [];
   var familyAdded;
   let results = "";
   var numSpecies = 0;
@@ -134,7 +134,7 @@ function searchAllQuery ( families, query, country ) {
     if ( regex.test( family.Family ) || regex.test( family.FamilyCommon ) ) {
       results += buildFamily( { FamilyScientific: family.Family, FamilyCommon: family.FamilyCommon } );
       familyAdded = true;
-      numFamilies.push( family.Family );
+      matchedFamilies.push( family );
     }
 
     family.genera.forEach( function ( genus ) {
@@ -146,7 +146,6 @@ function searchAllQuery ( families, query, country ) {
           if ( !familyAdded ) {
             results += buildFamily( { FamilyScientific: family.Family, FamilyCommon: family.FamilyCommon } );
             familyAdded = true;
-            numFamilies.push( family.Family );
           }
 
           results += buildBird( { family: family.Family, index: bird.index, special: json2html[ bird[ country ] ], name: bird.name, genus: genus.Genus, spp: bird.species } );
@@ -156,10 +155,15 @@ function searchAllQuery ( families, query, country ) {
     } );
   } );
 
-  if ( numFamilies.length === 1 && !numSpecies ) {
-    var birdsInFamily = getAllSpeciesFromOneFamily( results, numFamilies[ 0 ], country );
-    results = birdsInFamily.$results;
-    numSpecies = birdsInFamily.numSpecies;
+  // only family names matched, no species: list all the species of every matched family
+  if ( matchedFamilies.length && !numSpecies ) {
+    results = "";
+    matchedFamilies.forEach( function ( family ) {
+      results += buildFamily( { FamilyScientific: family.Family, FamilyCommon: family.FamilyCommon } );
+      var birdsInFamily = getAllSpeciesFromOneFamily( results, family.Family );
+      results = birdsInFamily.$results;
+      numSpecies += birdsInFamily.numSpecies;
+    } );
   }
   return { numSpecies: numSpecies, list: results };
 }
@@ -216,7 +220,7 @@ export function searchCountrySpecials ( families, special, country ) {
 
 // ------------------------------------------------------------------------------------------------------ //
 
-function getAllSpeciesFromOneFamily ( $results, thisFamily, country ) {
+function getAllSpeciesFromOneFamily ( $results, thisFamily ) {
 
   var numSpecies = 0;
   const familyNode = taxNodeByKey.get( `family:${ thisFamily }` );

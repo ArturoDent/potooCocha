@@ -1,5 +1,5 @@
 /* The search results and the taxonomy tree scroll natively, but their scrollbar is hidden and
-   replaced by a thumb that floats over the rows (floatingScrollbar.js), so that the rows'
+   replaced by a thumb just outside the panel (floatingScrollbar.js), so that the rows'
    highlight colors reach the panel's edge: a native scrollbar reserves its own strip, where
    rows are never drawn. */
 
@@ -28,7 +28,8 @@
 .floatingThumb {
   position: absolute;
   top: 0;
-  right: 0;
+  /* just outside the panel's right edge; its clear border adds 4px to the gap */
+  left: calc(100% + 5px);
   /* over #taxPage, which taxonomy.js gives a z-index of 5 */
   z-index: 10;
   width: 1rem;
@@ -43,4 +44,12 @@
 .floatingThumb:hover,
 .floatingThumb.dragging {
   background-color: rgba(220, 220, 220, 0.9);
+}
+
+/* the panels fill the screen here, with no room outside them: float over the rows instead */
+@media screen and (max-width: 700px) {
+  .floatingThumb {
+    left: auto;
+    right: 0;
+  }
 }
