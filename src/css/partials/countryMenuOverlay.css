@@ -10,6 +10,10 @@
   z-index: 20;
   transition: opacity 300ms ease-in-out;
   will-change: opacity;
+
+  /* so the mainpahe doesn't scroll */
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 #countryMenuLayer.show {

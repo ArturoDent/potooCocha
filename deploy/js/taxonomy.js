@@ -668,7 +668,7 @@ async function printSearchResults(evt) {
     html += '</head><body>';
 
     // ... continue with your window.open / document.write logic
-    // `normalize lastQuery (remove accented regex's):: South America : 's(a|ã)o' 2 species
+    // `normalize lastQuery (remove accented regex's): South America : 's(a|ã)o' 2 species
     //          'm(a|ã)r(a|ã)(n|ñ)o(n|ñ)'
     var normalizedQuery = lastQuery.replace(/\(a\|ã\)/gi, "a").replace(/\(n\|ñ\)/gi, "n");
 
