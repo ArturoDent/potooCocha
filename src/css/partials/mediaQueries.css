@@ -7,6 +7,37 @@
     <= 700px   phone: single column, map becomes a slide-up sheet
 */
 
+/*  ---------------------------   results and tree : fitting the names   ---------------------------  */
+
+/* a little wider than the column they sit in, for the two name columns */
+@media screen and (min-width: 901px) {
+  #results-panel,
+  #tax-panel {
+    width: calc(100% + 20px);
+  }
+}
+
+/* the column narrows with the window but the text did not, so long common names ran into
+   the scientific ones: scale the names with the lists (about 45vw + 5px wide), from full
+   size at about 1440px down to the size the <= 1024px tier uses */
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+  #searchResults,
+  #tree .familyOpen ul {
+    font-size: clamp(11.7px, calc((45vw + 5px) / 46.5), 0.9rem);
+  }
+  #taxPage {
+    font-size: clamp(13px, calc((45vw + 5px) / 41), 1rem);
+  }
+}
+
+/* the text is at its smallest here: win back some more room */
+@media screen and (min-width: 1025px) and (max-width: 1200px) {
+  #searchResults,
+  #taxPage {
+    letter-spacing: 0;
+  }
+}
+
 /*  ---------------------------   <= 1024px : small laptop   ---------------------------  */
 
 @media screen and (max-width: 1024px) {
@@ -120,9 +151,6 @@
   .articles {
     width: 57vw;
     max-width: 57vw;
-  }
-  #searchResults li.bird {
-    white-space: nowrap;
   }
   .flyoutPanel,
   #countrySearch {

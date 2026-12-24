@@ -11,7 +11,7 @@ import { nativeFocusgroup, initRovingFocus } from "../focusgroup.js";
 
 
 
-export function resetSearchResultsHeight () {
+function fitSearchResultsHeight () {
 
   searchResults.style.height = "auto";
 
@@ -26,8 +26,23 @@ export function resetSearchResultsHeight () {
     searchResults.style.height = searchResults.scrollHeight + 2 + "px";
     searchResults.style.overflowY = "hidden";
   }
+}
 
+export function resetSearchResultsHeight () {
+
+  fitSearchResultsHeight();
   searchResults.scrollTop = 0;
+}
+
+// open or close a family's species in the results; the list's height is fixed, so refit it,
+// and restore the scroll position, which refitting can lose
+export function toggleResultsFamily ( familyRow ) {
+
+  const scrollTop = searchResults.scrollTop;
+
+  familyRow.closest( ".familyResults" )?.classList.toggle( "collapsed" );
+  fitSearchResultsHeight();
+  searchResults.scrollTop = scrollTop;
 }
 
 export function resetTaxPageHeight () {

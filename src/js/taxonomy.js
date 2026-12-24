@@ -7,7 +7,7 @@ import {navigateToFamily} from "./familyMap.js";
 
 import {searchRegexTree} from "./search/search_functions.js";
 import {specialSearch, getSearchSpecialsQuery} from "./search/search_entry.js";
-import {loadSearchResults, resetTaxPageHeight, initSearchResultsKeyboard} from "./search/search_handleResults.js";
+import {loadSearchResults, resetTaxPageHeight, initSearchResultsKeyboard, toggleResultsFamily} from "./search/search_handleResults.js";
 import {nativeFocusgroup, initRovingFocus, resetRovingFocus} from "./focusgroup.js";
 
 // a tree family's keyboard rows: its heading, then its species (only visible ones are reachable)
@@ -462,6 +462,8 @@ function gotoMatch(e) {
   }
 
   else if (clicked.classList.contains("family")) {
+
+    toggleResultsFamily(clicked);
 
     if (lastResultsSpecies) {
       lastResultsSpecies.classList.remove("active");

@@ -375,8 +375,14 @@
 }
 
 #searchResults li.family {
-  padding-left: 2ch;
+  padding: 0.2rem 0 0.25rem 2ch;
+  background-color: var(--results-family-names);
   /* font-size: 0.9rem; */
+}
+
+/* clicking a family opens or closes its species (toggleResultsFamily() in search_handleResults.js) */
+#searchResults .collapsed > li.bird {
+  display: none;
 }
 
 /* space between family groups in the search results, but none above the first one:
@@ -417,6 +423,8 @@
 #searchResults li.bird {
   /* padding-left: 3ch; */
   padding: 1px 0 1px 3ch;
+  /* a wrapped scientific name would land on the row below; the phone tier undoes this */
+  white-space: nowrap;
 }
 
 #searchResults li.bird span:last-child {
